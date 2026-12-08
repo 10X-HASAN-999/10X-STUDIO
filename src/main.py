@@ -19,7 +19,7 @@ codes = {k: (v["s"] or START.get(k, "")) for k, v in LANGS.items()}
 T = lambda k: UI[k][0 if st["bn"] else 1]
 
 
-def main(page: ft.Page):
+def _main(page: ft.Page):
     page.title = "10X STUDIO"
     page.bgcolor, page.padding, page.theme_mode = BG, 0, ft.ThemeMode.DARK
     glow, timers = [], {}
@@ -98,8 +98,8 @@ def main(page: ft.Page):
 
     sw_prev = ft.Switch(value=False, active_color=CY)
     sw_fix = ft.Switch(value=False, active_color=PINK)
-    btn_light = ft.ElevatedButton(color="#ffd400", bgcolor=PANEL)
-    btn_guide = ft.ElevatedButton(color="#ffffff", bgcolor="#3a2a8a")
+    btn_light = ft.ElevatedButton("💡", color="#ffd400", bgcolor=PANEL)
+    btn_guide = ft.ElevatedButton("☰", color="#ffffff", bgcolor="#3a2a8a")
     bn_sw = ft.Switch(label="বাংলা", value=True, active_color="#00e676")
 
     def on_prev(e):
@@ -166,7 +166,7 @@ def main(page: ft.Page):
         ft.Container(expand=True, alignment=ft.alignment.center, content=ft.Column(
             [logo, ft.Text("10X STUDIO", size=30, weight=ft.FontWeight.W_800, color="#ffffff")],
             alignment=ft.MainAxisAlignment.CENTER, horizontal_alignment=ft.CrossAxisAlignment.CENTER, spacing=28)),
-        bar, pct, ft.Container(height=40)], horizontal_alignment=ft.CrossAxisAlignment.CENTER))
+        bar, pct, ft.Container(height=40)], horizontal_alignment=ft.CrossAxisAlignment.CENTER, expand=True))
 
     # ---------- tap ripple ----------
     layer = ft.Stack([], left=0, top=0, right=0, bottom=0)
@@ -209,6 +209,16 @@ def main(page: ft.Page):
                 on = not on
                 paint_glow(on)
     threading.Thread(target=blinker, daemon=True).start()
+
+
+def main(page: ft.Page):
+    try:
+        _main(page)
+    except Exception:
+        import traceback
+        page.controls.clear()
+        page.add(ft.SafeArea(ft.Text(traceback.format_exc(), color="#ff4d5e", selectable=True, size=12)))
+        page.update()
 
 
 ft.app(target=main, assets_dir="assets")
