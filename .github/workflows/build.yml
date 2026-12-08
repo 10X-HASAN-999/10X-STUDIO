@@ -1,0 +1,4 @@
+pyproject.toml
+.github/workflows/build.yml
+src/main.py, logic.py, langs_data.py
+src/assets/icon.png, logo.jpg
