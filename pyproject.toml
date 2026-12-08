@@ -1,0 +1,14 @@
+[project]
+name = "studio10x"
+version = "1.0.0"
+description = "10X STUDIO - coding practice"
+requires-python = ">=3.10"
+dependencies = ["flet==0.28.3"]
+
+[tool.flet]
+org = "com.tenx"
+product = "10X STUDIO"
+company = "10X"
+
+[tool.flet.app]
+path = "src"
